@@ -1,0 +1,60 @@
+{
+  "node_type": "custom_sys_monitor",
+  "title": "System Monitor",
+  "category": "PC Telemetry",
+  "description": "Zero-dependency Linux/WSL monitor for CPU load, memory, uptime, and disk space.",
+  "color": "#4f9d8a",
+  "runner": "python",
+  "requires_scope_check": false,
+  "inputs": [
+    {
+      "name": "trigger",
+      "media_type": "any",
+      "required": false,
+      "description": "Optional trigger from an upstream node"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "metrics",
+      "media_type": "json",
+      "description": "Live host resource telemetry JSON"
+    }
+  ],
+  "params": [
+    {
+      "name": "disk_path",
+      "label": "Disk Mount Path",
+      "field_type": "string",
+      "default": "/",
+      "group": "value"
+    }
+  ],
+  "code": [
+    "import os, shutil, socket",
+    "from pathlib import Path",
+    "",
+    "mount = str(params.get('disk_path') or '/')",
+    "load1, load5, load15 = os.getloadavg()",
+    "disk = shutil.disk_usage(mount)",
+    "",
+    "mem_info = {}",
+    "for line in Path('/proc/meminfo').read_text().splitlines():",
+    "    key, val = line.split(':', 1)",
+    "    mem_info[key.strip()] = int(val.strip().split()[0])",
+    "",
+    "mem_total_mb = round(mem_info.get('MemTotal', 0) / 1024, 1)",
+    "mem_avail_mb = round(mem_info.get('MemAvailable', 0) / 1024, 1)",
+    "uptime_sec = float(Path('/proc/uptime').read_text().split()[0])",
+    "",
+    "print(f'Host {socket.gethostname()} | Load1={load1:.2f} | Free RAM={mem_avail_mb}MB')",
+    "result = {",
+    "    'hostname': socket.gethostname(),",
+    "    'cpu_cores': os.cpu_count(),",
+    "    'load_avg': {'1m': round(load1, 2), '5m': round(load5, 2), '15m': round(load15, 2)},",
+    "    'memory_mb': {'total': mem_total_mb, 'available': mem_avail_mb},",
+    "    'disk_gb': {'mount': mount, 'total': round(disk.total / 1e9, 2), 'free': round(disk.free / 1e9, 2)},",
+    "    'uptime_minutes': round(uptime_sec / 60, 1)",
+    "}"
+  ]
+}

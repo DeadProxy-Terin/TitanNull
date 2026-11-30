@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titan(0)</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/vendor/xterm/xterm.min.css" />
+  <link rel="icon" type="image/png" href="/TitanNull.png" />
+</head>
+<body>
+  <div id="studio-shell">
+    <!-- Compact Top Bar -->
+    <header id="topbar">
+      <div class="brand-group">
+        <div class="brand-title">Titan<span>(0)</span></div>
+        <span id="core-status-badge" class="badge badge-warn">CORE</span>
+        <span id="ws-status-badge" class="badge">WS</span>
+        <span class="top-divider"></span>
+        <button id="scope-pill-btn" class="btn" title="Configure Engagement Scope">
+          Scope: <strong id="scope-summary">...</strong>
+        </button>
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="help-anchor">
+          <button id="btn-help-menu" type="button" class="btn-icon-bare" title="Help, Shortcuts & About">?</button>
+          <div id="help-dropdown" class="help-dropdown hidden"></div>
+        </div>
+        <input id="file-import-graph" type="file" accept=".json" class="hidden" />
+        <button id="btn-import-graph" class="btn">Import</button>
+        <button id="btn-export-graph" class="btn">Export</button>
+        <span class="top-divider"></span>
+        <button id="btn-load-demo" class="btn">Demo</button>
+        <button id="btn-clear-graph" class="btn btn-danger">Clear</button>
+        <button id="btn-run-graph" class="btn btn-primary">&#9654; Execute</button>
+      </div>
+    </header>
+
+    <!-- Structured Three-Column Workspace with Independent Docks -->
+    <main id="workspace">
+      <!-- Left Dock -->
+      <aside id="left-dock">
+        <section id="panel-operators" class="dock-panel">
+          <div class="panel-header" title="Drag to float or tear out into OS window (Ctrl+B)">
+            <div class="panel-grip-title">
+              <span class="panel-grip-dots">⋮⋮</span>
+              <span>Operators</span>
+            </div>
+            <div class="panel-header-actions">
+              <button id="btn-reload-plugins" class="btn" style="padding:2px 7px; font-size:10px;">Reload</button>
+            </div>
+          </div>
+
+          <div class="panel-body-fill operators-split">
+            <div id="palette-categories"></div>
+            <div id="node-palette"></div>
+            <div class="bus-drawer">
+              <h3 class="pane-section-title" style="margin-bottom:6px;">Bus (_bus/)</h3>
+              <div id="bus-artifacts" style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-secondary);">
+                Empty
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center Network Canvas -->
+      <section id="canvas-pane">
+        <div id="canvas-viewport">
+          <svg id="wire-layer"></svg>
+          <div id="nodes-layer"></div>
+        </div>
+
+        <div class="canvas-hud">
+          <button id="btn-zoom-out" class="btn">-</button>
+          <span id="zoom-label" class="badge">100%</span>
+          <button id="btn-zoom-in" class="btn">+</button>
+          <button id="btn-reset-view" class="btn">Reset</button>
+        </div>
+
+        <div class="canvas-hud" style="left:auto; right:10px;">
+          <button class="btn hud-panel-toggle" data-panel="operators" title="Toggle Operators (Ctrl+B)">Ops</button>
+          <button class="btn hud-panel-toggle" data-panel="inspector" title="Toggle Inspector (Ctrl+O)">Insp</button>
+          <button class="btn hud-panel-toggle" data-panel="pty" title="Toggle PTY Shell (Ctrl+T / Alt+T)">PTY</button>
+          <button class="btn hud-panel-toggle" data-panel="log" title="Toggle Execution Log (Alt+L)">Log</button>
+        </div>
+      </section>
+
+      <!-- Right Dock (Independent Stackable / Detachable Panels) -->
+      <aside id="right-dock">
+        <section id="panel-inspector" class="dock-panel">
+          <div class="panel-header" title="Drag to float or tear out into OS window (Ctrl+O)">
+            <div class="panel-grip-title">
+              <span class="panel-grip-dots">⋮⋮</span>
+              <span>Inspector</span>
+            </div>
+          </div>
+          <div class="panel-body-fill">
+            <div id="inspector-content"></div>
+          </div>
+        </section>
+
+        <section id="panel-pty" class="dock-panel">
+          <div class="panel-header" title="Drag to float or tear out into OS window (Ctrl+T / Alt+T)">
+            <div class="panel-grip-title">
+              <span class="panel-grip-dots">⋮⋮</span>
+              <span>PTY Shell</span>
+            </div>
+            <div class="panel-header-actions">
+              <button id="btn-pty-spawn" class="btn" style="padding:2px 7px; font-size:10px;">New</button>
+              <button id="btn-pty-clear" class="btn" style="padding:2px 7px; font-size:10px;">Clear</button>
+            </div>
+          </div>
+          <div class="panel-body-fill terminal-body">
+            <div id="pty-container" tabindex="0"></div>
+          </div>
+        </section>
+
+        <section id="panel-log" class="dock-panel">
+          <div class="panel-header" title="Drag to float or tear out into OS window (Alt+L)">
+            <div class="panel-grip-title">
+              <span class="panel-grip-dots">⋮⋮</span>
+              <span>Execution Log</span>
+            </div>
+            <div class="panel-header-actions">
+              <button id="btn-log-clear" class="btn" style="padding:2px 7px; font-size:10px;">Clear</button>
+            </div>
+          </div>
+          <div class="panel-body-fill terminal-body">
+            <div id="exec-log"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Drag Feedback Overlays -->
+  <div id="dock-drop-hint" class="hidden"></div>
+  <div id="tearoff-pill" class="hidden">Release to open separate window</div>
+
+  <!-- Scope Guardrail Modal -->
+  <div id="scope-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-family:var(--font-mono); font-size:12.5px;">Scope Guardrail</strong>
+      </div>
+
+      <div class="form-field">
+        <label for="scope-name">Name</label>
+        <input id="scope-name" type="text" />
+      </div>
+
+      <div class="form-field" style="display:flex; gap:16px; align-items:center;">
+        <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
+          <input id="scope-strict" type="checkbox" /> Strict Allowlist
+        </label>
+        <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
+          <input id="scope-loopback" type="checkbox" /> Allow Loopback
+        </label>
+      </div>
+
+      <div class="form-field">
+        <label for="scope-cidrs">Allowed CIDRs</label>
+        <textarea id="scope-cidrs" style="min-height:60px;"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="scope-domains">Allowed Domains</label>
+        <textarea id="scope-domains" style="min-height:48px;"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="scope-bssids">Allowed BSSIDs</label>
+        <input id="scope-bssids" type="text" placeholder="AA:BB:CC:DD:EE:FF" />
+      </div>
+
+      <div class="form-field">
+        <label for="scope-blocked">Blocked CIDRs</label>
+        <input id="scope-blocked" type="text" />
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:12px;">
+        <button id="btn-scope-cancel" class="btn">Cancel</button>
+        <button id="btn-scope-save" class="btn btn-primary">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/xterm/xterm.min.js"></script>
+  <script src="/vendor/xterm/addon-fit.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# C++ / Clang build outputs
+build/
+bin/
+*.o
+*.out
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# TitanNull runtime artifacts
+_bus/
+*.sock

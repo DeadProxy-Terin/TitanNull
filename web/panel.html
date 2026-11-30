@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titan(0) Panel</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/vendor/xterm/xterm.min.css" />
+  <link rel="icon" type="image/png" href="/TitanNull.png" />
+</head>
+<body>
+  <div style="display:flex; flex-direction:column; width:100vw; height:100vh; background:var(--bg-panel);">
+    <div id="detached-bar" class="panel-header" style="cursor:default;">
+      <div class="panel-grip-title">
+        <span id="detached-title">Panel</span>
+      </div>
+      <div id="detached-actions" class="panel-header-actions"></div>
+    </div>
+
+    <div id="view-operators" class="panel-body-fill operators-split hidden">
+      <div id="palette-categories"></div>
+      <div id="node-palette"></div>
+      <div class="bus-drawer">
+        <h3 class="pane-section-title" style="margin-bottom:6px;">Bus (_bus/)</h3>
+        <div id="bus-artifacts" style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-secondary);">
+          Empty
+        </div>
+      </div>
+    </div>
+
+    <div id="view-inspector" class="panel-body-fill hidden">
+      <div id="inspector-content"></div>
+    </div>
+
+    <div id="view-pty" class="panel-body-fill terminal-body hidden">
+      <div id="pty-container" tabindex="0"></div>
+    </div>
+
+    <div id="view-log" class="panel-body-fill terminal-body hidden">
+      <div id="exec-log"></div>
+    </div>
+  </div>
+
+  <script src="/vendor/xterm/xterm.min.js"></script>
+  <script src="/vendor/xterm/addon-fit.min.js"></script>
+  <script type="module" src="/js/panel_host.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+/* ============================================================================
+   Titan(0) Minimalist Design Tokens
+   Neutral matte graphite palette inspired by TouchDesigner & KDE Breeze Dark.
+   Low-glare hairlines, functional accents, and zero decorative neon.
+   ============================================================================ */
+
+:root {
+  /* Matte neutral surface hierarchy */
+  --bg-canvas: #14161b;
+  --bg-panel: #1b1e24;
+  --bg-elevated: #232730;
+  --bg-input: #121419;
+  --bg-hover: #2b303b;
+  --bg-selected: #2d3646;
+
+  /* Crisp 1px structural hairlines */
+  --border-subtle: #272b35;
+  --border-strong: #373d4b;
+  --grid-minor: rgba(255, 255, 255, 0.032);
+  --grid-major: rgba(255, 255, 255, 0.065);
+
+  /* Calm high-legibility text */
+  --text-primary: #d8dee9;
+  --text-secondary: #929cad;
+  --text-muted: #626b7d;
+
+  /* Subdued technical accents */
+  --accent-primary: #5b8ec9;
+  --accent-ok: #4f9d8a;
+  --accent-warn: #c99a49;
+  --accent-err: #b85c6b;
+
+  /* Functional typed socket colors */
+  --port-json: #5b8ec9;
+  --port-text: #78a86b;
+  --port-binary: #c99a49;
+  --port-pcap: #b85c6b;
+  --port-audio: #9d78b8;
+  --port-video: #4f9d8a;
+  --port-image: #c47a5b;
+  --port-stream: #5b9eb8;
+  --port-any: #8b95a7;
+
+  /* Typography */
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, monospace;
+
+  /* Geometry */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --shadow-node: 0 4px 14px rgba(0, 0, 0, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Compact flat controls */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-muted);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #2b4464;
+  border-color: #466c9c;
+  color: #e6edf7;
+}
+
+.btn-primary:hover {
+  background: #35547a;
+  border-color: var(--accent-primary);
+}
+
+.btn-danger {
+  border-color: #5b323a;
+  color: #dca3ad;
+}
+
+.btn-danger:hover {
+  background: #3c2228;
+  border-color: var(--accent-err);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.badge-ok {
+  color: #a9d6cb;
+}
+
+.badge-ok::before {
+  background: var(--accent-ok);
+}
+
+.badge-warn {
+  color: #dfc38d;
+}
+
+.badge-warn::before {
+  background: var(--accent-warn);
+}

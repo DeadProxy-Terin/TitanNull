@@ -1,0 +1,20 @@
+{
+  "_comment": "Default Engagement Scope Guardrail for TitanNull. Only targets matching these rules may execute active network nodes.",
+  "engagement_name": "Local Sandbox Lab",
+  "strict_mode": true,
+  "allow_loopback": true,
+  "allowed_cidrs": [
+    "127.0.0.0/8",
+    "10.0.0.0/8",
+    "172.16.0.0/12",
+    "192.168.0.0/16"
+  ],
+  "allowed_domains": [
+    "localhost",
+    "*.local"
+  ],
+  "allowed_bssids": [],
+  "blocked_cidrs": [
+    "169.254.169.254/32"
+  ]
+}

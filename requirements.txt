@@ -1,0 +1,11 @@
+# ==============================================================================
+# TitanNull Python Orchestration Dependencies
+# Keep dependencies minimal, auditable, and strictly modular.
+# ==============================================================================
+
+# Async web & WebSocket server for the pure HTML/JS studio interface
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+
+# Optional container isolation support for sandboxed security nodes
+docker>=7.1.0
