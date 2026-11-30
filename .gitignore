@@ -13,3 +13,6 @@ venv/
 # TitanNull runtime artifacts
 _bus/
 *.sock
+
+dist/
+*.spec
