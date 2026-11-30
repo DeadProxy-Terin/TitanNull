@@ -82,7 +82,8 @@ def _build_wsl_command() -> list[str]:
     bash_script = (
         f"for d in {quoted_dirs}; do "
         'if [ -f "$d/engine/server.py" ]; then '
-        'cd "$d" && ([ -x bin/titannull-core ] || make core) && '
+        'cd "$d"; '
+        '[ -x bin/titannull-core ] || make core; '
         'if [ -x .venv/bin/python ]; then exec .venv/bin/python -m engine.server; '
         "else exec python3 -m engine.server; fi; "
         "fi; done; exit 1"
