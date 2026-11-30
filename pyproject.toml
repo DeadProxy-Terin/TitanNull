@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "titannull"
+version = "0.2.0"
+description = "TouchDesigner-inspired modular operator studio for pentesting, telemetry, media pipelines, and local tool orchestration."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[project.optional-dependencies]
+desktop = ["pywebview>=5.0"]
+docker = ["docker>=7.1.0"]
+
+[project.scripts]
+titan = "engine.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["engine*", "plugins*"]
+
+[tool.setuptools.package-data]
+plugins = ["custom/*.json"]
+
+[tool.setuptools.data-files]
+"share/titannull" = ["TitanNull.png"]
+"share/titannull/config" = ["config/default_scope.json"]
+"share/titannull/web" = ["web/index.html", "web/panel.html"]
+"share/titannull/web/css" = ["web/css/theme.css", "web/css/layout.css"]
+"share/titannull/web/vendor/xterm" = [
+    "web/vendor/xterm/xterm.min.css",
+    "web/vendor/xterm/xterm.min.js",
+    "web/vendor/xterm/addon-fit.min.js",
+]
+"share/titannull/web/js" = ["web/js/app.js", "web/js/panel_host.js"]
+"share/titannull/web/js/core" = [
+    "web/js/core/state.js",
+    "web/js/core/ws_client.js",
+    "web/js/core/window_sync.js",
+    "web/js/core/layout_manager.js",
+]
+"share/titannull/web/js/graph" = [
+    "web/js/graph/canvas.js",
+    "web/js/graph/node_registry.js",
+]
+"share/titannull/web/js/panels" = [
+    "web/js/panels/inspector.js",
+    "web/js/panels/scope_bar.js",
+    "web/js/panels/terminal.js",
+    "web/js/panels/help_menu.js",
+]

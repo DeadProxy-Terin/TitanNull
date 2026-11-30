@@ -1,0 +1,65 @@
+# Maintainer: DeadProxy-Terin <vellinetodeath@gmail.com>
+pkgname=titannull-git
+_reponame=TitanNull
+pkgver=0.2.0.r0.g0000000
+pkgrel=1
+pkgdesc="TouchDesigner-inspired modular studio for pentesting, telemetry, media pipelines, and local tool orchestration"
+arch=('x86_64' 'aarch64')
+url="https://github.com/DeadProxy-Terin/TitanNull"
+license=('MIT')
+depends=(
+  'python'
+  'python-fastapi'
+  'uvicorn'
+  'python-websockets'
+  'python-pywebview'
+  'python-qtpy'
+  'pyside6'
+  'qt6-webengine'
+)
+makedepends=(
+  'git'
+  'clang'
+  'make'
+  'python-build'
+  'python-installer'
+  'python-wheel'
+  'python-setuptools'
+)
+optdepends=(
+  'nmap: Network reconnaissance scanner node'
+  'iputils: ICMP ping checks'
+  'ffmpeg: Media transcoding and live stream capture'
+  'python-docker: Containerized node support'
+)
+provides=('titannull')
+conflicts=('titannull')
+source=("$_reponame::git+https://github.com/DeadProxy-Terin/TitanNull.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_reponame"
+  printf "0.2.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+  cd "$_reponame"
+  make core
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$_reponame"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+
+  install -Dm755 bin/titannull-core "$pkgdir/usr/bin/titannull-core"
+  install -Dm644 TitanNull.png "$pkgdir/usr/share/pixmaps/titannull.png"
+  install -Dm644 packaging/arch/titannull.desktop "$pkgdir/usr/share/applications/titannull.desktop"
+
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 docs/PLUGIN_SDK.md "$pkgdir/usr/share/doc/$pkgname/PLUGIN_SDK.md"
+
+  if [ -f LICENSE ]; then
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  fi
+}

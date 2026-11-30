@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Titan(0)
+GenericName=Modular Operator Studio
+Comment=Visual DAG studio for pentesting, telemetry, media, and tool orchestration
+Exec=/usr/bin/titan
+Icon=titannull
+Terminal=false
+Categories=Development;Network;Security;System;
+StartupWMClass=titan

@@ -1,7 +1,7 @@
 """
 Titan(0) Dynamic Plugin Registry
-Discovers and loads both Python BaseNode modules (plugins/*_node.py) and
-user-defined declarative blueprints (plugins/custom/*.json) on startup or reload.
+Discovers and loads Python BaseNode modules (plugins/*_node.py), built-in
+JSON blueprints (plugins/custom/*.json), and user XDG blueprints.
 """
 
 from pathlib import Path
@@ -22,30 +22,33 @@ class PluginRegistry:
         self.reload()
 
     def reload(self) -> None:
-        """Scan plugins/*_node.py and plugins/custom/*.json for node plugins."""
+        """Scan plugins/*_node.py, bundled custom blueprints, and user XDG blueprints."""
         discovered: dict[str, type[BaseNode]] = {}
-        if not self.plugins_dir.exists():
-            self._nodes = discovered
-            return
 
-        for file_path in sorted(self.plugins_dir.glob("*_node.py")):
-            if file_path.name == "base_node.py":
-                continue
+        if self.plugins_dir.exists():
+            for file_path in sorted(self.plugins_dir.glob("*_node.py")):
+                if file_path.name == "base_node.py":
+                    continue
 
-            module_name = f"plugins.{file_path.stem}"
-            module = importlib.import_module(module_name)
-            module = importlib.reload(module)
+                module_name = f"plugins.{file_path.stem}"
+                module = importlib.import_module(module_name)
+                module = importlib.reload(module)
 
-            for _, obj in inspect.getmembers(module, inspect.isclass):
-                if (
-                    issubclass(obj, BaseNode)
-                    and obj is not BaseNode
-                    and hasattr(obj, "metadata")
-                ):
-                    discovered[obj.metadata.node_type] = obj
+                for _, obj in inspect.getmembers(module, inspect.isclass):
+                    if (
+                        issubclass(obj, BaseNode)
+                        and obj is not BaseNode
+                        and hasattr(obj, "metadata")
+                    ):
+                        discovered[obj.metadata.node_type] = obj
 
-        custom_dir = self.plugins_dir / "custom"
-        discovered.update(load_custom_blueprints(custom_dir))
+            bundled_custom = self.plugins_dir / "custom"
+            if bundled_custom.exists():
+                discovered.update(load_custom_blueprints(bundled_custom))
+
+        user_custom = settings.user_custom_plugins_dir
+        if user_custom.resolve() != (self.plugins_dir / "custom").resolve():
+            discovered.update(load_custom_blueprints(user_custom))
 
         self._nodes = discovered
 

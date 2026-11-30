@@ -171,7 +171,7 @@ async def serve_panel() -> FileResponse:
 @app.get("/TitanNull.png")
 @app.get("/favicon.ico")
 async def serve_icon() -> FileResponse:
-    icon_path = settings.base_dir / "TitanNull.png"
+    icon_path = settings.icon_file
     if not icon_path.exists():
         raise HTTPException(status_code=404, detail="TitanNull.png not found.")
     return FileResponse(icon_path, media_type="image/png")
@@ -201,7 +201,7 @@ async def reload_nodes() -> dict[str, Any]:
 @app.post("/api/nodes/custom")
 async def save_custom_node(payload: dict[str, Any]) -> dict[str, Any]:
     try:
-        custom_dir = settings.plugins_dir / "custom"
+        custom_dir = settings.user_custom_plugins_dir
         saved_path = save_custom_blueprint(custom_dir, payload)
         runtime.registry.reload()
         return {"saved": saved_path.name, "nodes": runtime.registry.list_catalog()}
@@ -212,8 +212,8 @@ async def save_custom_node(payload: dict[str, Any]) -> dict[str, Any]:
 @app.delete("/api/nodes/custom/{node_type}")
 async def delete_custom_node(node_type: str) -> dict[str, Any]:
     safe_name = Path(node_type).name
-    target = (settings.plugins_dir / "custom" / f"{safe_name}.json").resolve()
-    custom_root = (settings.plugins_dir / "custom").resolve()
+    custom_root = settings.user_custom_plugins_dir.resolve()
+    target = (custom_root / f"{safe_name}.json").resolve()
     if target.parent != custom_root or not target.is_file():
         raise HTTPException(status_code=404, detail="Custom blueprint not found.")
     target.unlink()
