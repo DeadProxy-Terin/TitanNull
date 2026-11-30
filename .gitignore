@@ -16,3 +16,5 @@ _bus/
 
 dist/
 *.spec
+
+*.egg-info/
