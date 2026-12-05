@@ -12,6 +12,8 @@
   <em>A local-first visual operator studio pairing a Clang C++20 native PTY daemon, a FastAPI DAG engine, and a zero-bundler TouchDesigner-inspired multi-window workspace.</em>
 </p>
 
+![Titan(0) Workspace](./docs/preview.png)
+
 ---
 
 ## Navigation
