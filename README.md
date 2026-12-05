@@ -36,8 +36,13 @@ Security engineers, system operators, and tool builders usually end up juggling 
 * **No-Code `Custom` Builder & Hot-Reload SDK:** Create reusable operators directly from the UI (**Save to Palette**), drop JSON blueprints into `plugins/custom/`, or write full Python `BaseNode` plugins in `plugins/*_node.py`.
 * **Detachable Multi-Window Desktop UI:** Drag any panel header (`⋮⋮`) to float inside the canvas or drag past the window edge to tear it out into a separate OS window synchronized via `BroadcastChannel` and `/ws`.
 
----
-
+----
+> **Project Status — Functional Prototype (`MIT`):**
+> TitanNull is released as a working architectural prototype and sandbox. I'm sharing it in the hope that the ideas here—a lightweight C++20 PTY core, a Python DAG runner, no-code blueprints, and sideband telemetry tunnels—spark useful forks, custom plugins, or derivative tools.
+>
+> I won't be maintaining this full-time or implementing every feature request, so **forks, experiments, and PRs are warmly encouraged!** If you want to take the concept further (or fork it into your own tool), the codebase is intentionally modular and yours under MIT.
+>
+> ----
 ## Architecture Overview
 
 ```text
@@ -231,3 +236,15 @@ Want to add your own REST API integrations, local/cloud AI models (Ollama, `llam
 | `TITAN_BUS_DIR` | `./_bus` | Ephemeral artifact bus directory |
 | `TITAN_SCOPE_FILE` | `./config/default_scope.json` | Initial scope guardrail JSON |
 | `TITAN_GUI` | Auto (`edgechromium` / `qt` / `gtk`) | Override `pywebview` GUI backend |
+
+----
+## Ideas for Forks & Community Contributors
+
+If you'd like to fork TitanNull or submit a PR, here are high-impact directions ready to explore:
+
+* **Native Windows ConPTY (`core/`):** Add `#ifdef _WIN32` `CreatePseudoConsole` support to `core/src/pty_session.cpp` so the native core runs on Windows without WSL2.
+* **Per-Node Container Sandboxing:** Wire `docker` SDK into `GraphRunner` so untrusted security nodes execute inside ephemeral Kali/Alpine containers.
+* **AI Copilot & Analysis Tunnels:** Build `is_tunnel: true` nodes powered by Ollama / `llama.cpp` that watch any operator and summarize errors or findings in real time.
+* **Custom Domain Forks:** Strip out the recon nodes and fork the engine (`Titan(0)`) into an FFmpeg media pipeline studio, local IoT monitor, or hardware testbench.
+* **Prebuilt Packaging:** Publish AUR (`packaging/arch/PKGBUILD`), AppImage, or `.deb` packages.
+----
